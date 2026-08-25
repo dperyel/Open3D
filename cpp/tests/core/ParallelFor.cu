@@ -9,6 +9,7 @@
 // some classes. This causes compiler errors on Windows + CUDA. Disable CUDA
 // support for Eigen until this issue has been fixed upstream.
 #define EIGEN_NO_CUDA
+#define EIGEN_DONT_VECTORIZE
 
 #include <vector>
 
