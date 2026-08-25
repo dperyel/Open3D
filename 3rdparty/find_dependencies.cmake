@@ -1008,12 +1008,14 @@ endif()
 # identical GROUPED markers below, breaking both groups. Parens are escaped
 # because the link command runs via "/bin/sh -c" and "(" / ")" are shell
 # metacharacters.
-if(UNIX AND NOT APPLE)
+if(UNIX AND NOT APPLE AND NOT USE_SYSTEM_CURL AND NOT USE_SYSTEM_OPENSSL)
+    # Single-flag archive group: CMake link-line dedup reorders separate
+    # marker flags and library items, breaking the group. Embedding the
+    # archive paths inside one -Wl flag keeps the group intact.
     list(APPEND Open3D_3RDPARTY_PRIVATE_TARGETS_FROM_CUSTOM
-        "-Wl,-\\("
         Open3D::3rdparty_curl
         Open3D::3rdparty_openssl
-        "-Wl,-\\)")
+        "-Wl,--start-group,${CURL_LIB_DIR}/libcurl.a,${BORINGSSL_LIB_DIR}/libssl.a,${BORINGSSL_LIB_DIR}/libcrypto.a,--end-group")
 else()
     list(APPEND Open3D_3RDPARTY_PRIVATE_TARGETS_FROM_CUSTOM Open3D::3rdparty_curl Open3D::3rdparty_openssl)
 endif()
